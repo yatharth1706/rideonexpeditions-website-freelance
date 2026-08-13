@@ -1,7 +1,11 @@
 # Ride-On Expeditions
 
-Marketing site for a motorcycle expedition company — a single-page, fully
-responsive landing page built with Next.js and Tailwind CSS.
+Motorcycle rentals and Himalayan expeditions from Bhuntar, Himachal Pradesh.
+
+An implementation of the `Ride-On Expeditions Website.dc.html` Claude Design
+project, rebuilt as a responsive Next.js site. The design is desktop-only —
+it renders 911px wide in a 390px viewport — so the work here is a faithful port
+plus the responsive behaviour it was missing.
 
 ## Stack
 
@@ -10,82 +14,102 @@ responsive landing page built with Next.js and Tailwind CSS.
 | Framework | Next.js 16 (App Router, Turbopack) |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 (CSS-first config in `app/globals.css`) |
-| Fonts | Oswald (display) + Inter (body), self-hosted via `next/font` |
-| Output | Fully static — every route prerenders, so it deploys to any host |
+| Fonts | Barlow Condensed (display) + Geist (UI), self-hosted via `next/font` |
+| Output | Fully static — all 7 routes prerender, so it deploys anywhere |
 
 ## Running it
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # production build
-npm run start   # serve the production build
+npm run build
+npm run start
 npm run lint
 ```
+
+## Routes
+
+The design is a single-file SPA that switches screens in component state. Here
+each screen is a real route, so pages are linkable, shareable and indexable.
+
+| Route | Screen |
+| --- | --- |
+| `/` | Hero slider, availability search, stats, fleet preview, flagship expedition, why-us, reviews, gallery strip, CTA |
+| `/fleet` | Six bikes with filters, specs and rates, plus rental terms |
+| `/expeditions` | Spiti Valley full circuit — day-by-day itinerary, pricing, inclusions, packing list, departures |
+| `/gallery` | Twelve-photo mosaic |
+| `/about` | Story, stats, the team |
+| `/contact` | Enquiry form, contact details, map link |
+| `/book` | Three-step booking flow with a live total |
+
+Deep links prefill the booking flow: `/book?bike=h450&step=2` from a fleet
+card, `/book?mode=tour&tour=spiti&departure=1` from the expedition page.
 
 ## Where things live
 
 ```
 app/
-  layout.tsx        Fonts, metadata, skip link, header + footer shell
-  page.tsx          Section order + JSON-LD structured data
+  layout.tsx        Fonts, metadata, header + footer shell
   globals.css       Design tokens, base styles, custom utilities
-components/         One file per section, plus shared ui.tsx / reveal.tsx
-lib/content.ts      ALL copy, pricing, expeditions, FAQs, contact details
-public/img/         Artwork
-scripts/            Placeholder artwork generator
+  <route>/page.tsx  One file per screen
+components/         Header, footer, hero slider, search bar, fleet grid,
+                    itinerary, departure picker, booking flow, contact form
+lib/content.ts      ALL copy, prices, bikes, tours, itinerary, reviews, team
+lib/format.ts       ₹ formatting (Indian digit grouping) and date maths
+public/img/         The twelve photographs from the design
+public/logo.png     Brand mark
 ```
 
 ## Editing the site
 
-**Copy, prices, routes, FAQs, contact details** — all of it is in
-`lib/content.ts`. Nothing in that file is hardcoded into a component, so the
-client can change any text without touching layout code.
+**Copy, prices, bikes, itinerary, reviews, contact details** — all in
+`lib/content.ts`. Nothing is hardcoded in a component.
 
-**Colours, type scale, spacing rhythm** — the `@theme` block at the top of
-`app/globals.css`. Change `--color-ember` and the whole accent system follows.
+**Colours and type** — the `@theme` block at the top of `app/globals.css`.
+Values are the design's literal hex codes: `#0A0A0B` page, `#DFE327` acid
+yellow, `#F5F5F4` type. Change `--color-acid` and the whole accent follows.
 
-**Images** — `public/img/`. The files currently there are generated
-placeholders (`node scripts/gen-placeholders.mjs` recreates them). Replace them
-with real photography using the same filenames and these aspect ratios:
+**Photography** — `public/img/`, referenced from `lib/content.ts`. All twelve
+are 1500px wide. `next/image` handles resizing and `srcset`.
 
-| File | Ratio | Used by |
-| --- | --- | --- |
-| `hero.svg` | 16:9 | Hero background |
-| `exp-*.svg` | 4:3 | Expedition cards |
-| `about.svg` | 6:7 | About section |
-| `gallery-*.svg` | 4:5 tall / 10:7 wide | Gallery |
+## What changed from the design, and why
 
-Swapping in `.jpg`/`.webp` files means updating the paths in `lib/content.ts` —
-`next/image` handles the rest, including responsive `srcset` generation.
+The design is a fixed 1280px layout. Everything below is the responsive
+behaviour it needed, not a redesign — desktop output matches the source.
 
-## Responsive behaviour
+- **Navigation** — six links plus two buttons overflow below ~1100px. Under
+  `lg` they move into a full-width drawer with scroll lock, Escape to close,
+  and auto-close on route change or a resize past the breakpoint.
+- **Availability search** — the five-column row clipped "Drop-off" off screen
+  on a phone. Now one column, two from `sm`, the design's single row from `xl`.
+- **Typography** — the fixed 88/72/52/40px display sizes are `clamp()`, so they
+  scale continuously instead of jumping at breakpoints.
+- **Hero** — sized in `svh` so mobile browser chrome can't crop it, capped so
+  it isn't a void on a tall monitor. Crop biased right, where the riders are.
+- **Pricing table** — three columns cannot fit 390px, so below `sm` the same
+  data renders as stacked cards; the table returns from `sm` up.
+- **Expedition sidebar** — the 380px sticky booking panel moves above the
+  itinerary on mobile and drops sticky positioning in one column.
+- **Gallery mosaic** — the 4-column spans would produce slivers on a phone, so
+  spans apply from `lg`; below that it's an even 2- then 3-column grid.
+- **Stat band** — four columns became 2×2 below `sm`, where "1,400+" was
+  wrapping onto three lines.
+- **Touch targets** — the design's 32–40px controls are 44px minimum. Form
+  inputs are 16px so iOS doesn't zoom the page on focus.
 
-Mobile-first throughout, verified with no horizontal overflow at 320, 390, 744,
-1024, 1440 and 1920px.
-
-- **Fluid type** — headings use `clamp()` rather than per-breakpoint sizes, so
-  text scales continuously instead of jumping at breakpoints.
-- **Navigation** — full-width drawer under 1024px with scroll lock, Escape to
-  close, and auto-close when a resize or rotation crosses into desktop.
-- **Hero** — sized with `svh` so mobile browser chrome never crops it, capped so
-  it doesn't become empty space on tall monitors.
-- **Cards** — 1 / 2 / 3 columns; card footers align via `mt-auto`.
-- **Testimonials** — edge-bleeding snap carousel on touch, 2-up grid from 1024px.
-- **Gallery** — CSS multi-column masonry that reflows at any width; captions are
-  always visible on touch, hover-revealed on pointer devices.
-- **Touch targets** — 44px minimum on every interactive element; form inputs are
-  16px so iOS doesn't zoom on focus.
+Verified with Chromium at 320, 390, 768, 1024, 1440 and 1920px across all seven
+routes: no horizontal overflow, no console errors, no undersized tap targets.
 
 ## Accessibility
 
-Skip link, semantic landmarks, visible focus rings, labelled form fields with
-`aria-invalid`/`aria-describedby` error wiring, native `<details>` accordions,
-`prefers-reduced-motion` support, and zoom left unlocked in the viewport config.
+Skip link, semantic landmarks, `aria-current` on the active nav item, labelled
+form fields with `aria-invalid`/`aria-describedby` error wiring, focus rings,
+`prefers-reduced-motion` support (the hero slider stops auto-advancing), and
+pinch-zoom left unlocked.
 
-## Contact form
+## Not wired up
 
-Client-side validated, but not wired to a backend — submitting shows the
-success state and sends nothing. Search for `TODO(client)` in
-`components/contact.tsx` for the one place to add a POST to a form endpoint,
-CRM, or a Next.js route handler.
+The contact form and the booking flow validate and show their success states
+but do not send anything — there is no backend. Search for `TODO(client)` in
+`components/contact-form.tsx` and `components/booking-flow.tsx` for the two
+places to add a POST to a form endpoint, CRM or route handler.

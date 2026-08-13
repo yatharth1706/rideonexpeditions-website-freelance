@@ -1,290 +1,485 @@
 /**
- * Single source of truth for every piece of copy on the site.
+ * Every string, price and photo on the site.
  *
- * The client can rewrite this file without touching a component. Images are
- * referenced by path from /public/img — swap the file, keep the aspect ratio
- * noted next to each group, and the layout holds.
+ * Ported verbatim from the Claude Design source so the build matches the
+ * approved design. Edit here — no copy is hardcoded into a component.
  */
 
 export const site = {
   name: "Ride-On Expeditions",
-  shortName: "Ride-On",
-  tagline: "Motorcycle expeditions across the Indian Himalaya",
+  tagline: "Motorcycle rentals & Himalayan expeditions from Bhuntar",
   description:
-    "Small-group, fully supported motorcycle expeditions across the Indian Himalaya and beyond — expert road captains, mechanic-backed convoys, and routes we have ridden for over a decade.",
+    "Self-drive Royal Enfield rentals and guided motorcycle expeditions across Spiti, Lahaul and Ladakh, run from our own workshop in Bhuntar, Himachal Pradesh.",
   url: "https://rideonexpeditions.com",
-  phone: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  email: "ride@rideonexpeditions.com",
-  address: "2nd Floor, Mall Road, Manali, Himachal Pradesh 175131, India",
-  social: [
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "YouTube", href: "https://youtube.com" },
-    { label: "Facebook", href: "https://facebook.com" },
-  ],
+  domain: "rideonexpeditions.com",
+  phone: "+91 898 877 1777",
+  phoneHref: "tel:+918988771777",
+  /** WhatsApp deep link — digits only, no +, spaces or dashes. */
+  whatsapp: "https://wa.me/918988771777",
+  email: "rides@rideonexpeditions.com",
+  address: "Bhuntar, Kullu, Himachal Pradesh 175125",
+  addressShort: "Bhuntar, HP 175125",
+  hours: "8am – 9pm, every day in season",
 } as const;
 
 export const nav = [
-  { label: "Expeditions", href: "#expeditions" },
-  { label: "About", href: "#about" },
-  { label: "Why us", href: "#why-us" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", href: "/" },
+  { label: "Rental fleet", href: "/fleet" },
+  { label: "Expeditions", href: "/expeditions" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
-export const hero = {
-  eyebrow: "Est. 2013 · Manali, India",
-  titleLines: ["Ride where", "the road ends"],
-  body:
-    "Fifteen riders. One mechanic-backed convoy. Passes above 18,000 feet. We run small-group motorcycle expeditions across Ladakh, Spiti and the far Northeast — routes we have ridden every season since 2013.",
-  primaryCta: { label: "See expeditions", href: "#expeditions" },
-  secondaryCta: { label: "Plan a custom ride", href: "#contact" },
-  image: "/img/hero.svg",
-  stats: [
-    { value: "12", label: "Seasons riding" },
-    { value: "2,400+", label: "Riders led" },
-    { value: "18,380 ft", label: "Highest pass" },
-    { value: "1:5", label: "Guide to rider" },
-  ],
-};
+/* -------------------------------------------------------------------------
+   Photography — all 1500px wide; heights noted where they differ.
+------------------------------------------------------------------------- */
+export const pics = {
+  cliffRoadRiders: "/img/cliff-road-riders.jpg",
+  coldDesertDawn: "/img/cold-desert-dawn.jpg",
+  fleetLinedUp: "/img/fleet-lined-up.jpg",
+  gravelConvoy: "/img/gravel-convoy.jpg",
+  groupAtKunzum: "/img/group-at-kunzum.jpg",
+  kinnerKailash: "/img/kinner-kailash.jpg",
+  kunzumPassRider: "/img/kunzum-pass-rider.jpg",
+  kunzumStupas: "/img/kunzum-stupas.jpg",
+  langzaBuddha: "/img/langza-buddha.jpg",
+  prayerFlagsPeaks: "/img/prayer-flags-peaks.jpg",
+  rockWallConvoy: "/img/rock-wall-convoy.jpg",
+  sunriseVillage: "/img/sunrise-village.jpg",
+} as const;
 
-/** Expedition card artwork is 4:3. */
-export type Expedition = {
-  slug: string;
+/* -------------------------------------------------------------------------
+   Fleet
+------------------------------------------------------------------------- */
+export type Bike = {
+  id: string;
+  pic: string;
   name: string;
-  region: string;
-  days: number;
-  distanceKm: number;
-  difficulty: "Moderate" | "Challenging" | "Expert";
-  priceFrom: string;
-  season: string;
-  image: string;
+  tag: string;
+  cat: "adventure" | "road";
+  cc: string;
+  weight: string;
+  bestFor: string;
+  rate: number;
+  spec: string;
+  avail: string;
   blurb: string;
-  highlights: string[];
-  featured?: boolean;
 };
 
-export const expeditions: Expedition[] = [
+export const bikes: Bike[] = [
   {
-    slug: "ladakh-high-passes",
-    name: "Ladakh High Passes",
-    region: "Ladakh & Zanskar",
-    days: 11,
-    distanceKm: 1850,
-    difficulty: "Challenging",
-    priceFrom: "₹92,000",
-    season: "Jun – Sep",
-    image: "/img/exp-ladakh.svg",
+    id: "h450",
+    pic: pics.fleetLinedUp,
+    name: "Royal Enfield Himalayan 450",
+    tag: "Adventure",
+    cat: "adventure",
+    cc: "452 cc",
+    weight: "196 kg",
+    bestFor: "High passes",
+    rate: 2000,
+    spec: "452 cc · liquid-cooled · 40 bhp",
+    avail: "3 available",
     blurb:
-      "The classic. Manali to Leh over Baralacha La and Tanglang La, with rest days at Pangong and a run up to Umling La.",
-    highlights: ["Umling La at 19,024 ft", "Pangong Tso camp", "Nubra dunes", "2 acclimatisation days"],
-    featured: true,
+      "The most capable bike in the fleet. Ride modes, long-travel suspension and enough torque for Kunzum in second gear.",
   },
   {
-    slug: "spiti-winter-loop",
-    name: "Spiti Winter Loop",
-    region: "Himachal Pradesh",
-    days: 8,
-    distanceKm: 1120,
-    difficulty: "Expert",
-    priceFrom: "₹78,000",
-    season: "Jan – Feb",
-    image: "/img/exp-spiti.svg",
+    id: "scram",
+    pic: pics.kunzumPassRider,
+    name: "Royal Enfield Scram 411",
+    tag: "Adventure",
+    cat: "adventure",
+    cc: "411 cc",
+    weight: "185 kg",
+    bestFor: "Do-it-all",
+    rate: 1400,
+    spec: "411 cc · air-cooled · 24 bhp",
+    avail: "5 available",
     blurb:
-      "Frozen waterfalls, studded tyres and homestays at 12,000 feet. Our most technical ride, capped at eight riders.",
-    highlights: ["Studded-tyre training day", "Key Monastery stay", "Chandratal viewpoint", "Max 8 riders"],
+      "Our workhorse. Light enough for gravel, comfortable enough for 300 km days on tarmac.",
   },
   {
-    slug: "great-himalaya-traverse",
-    name: "Great Himalaya Traverse",
-    region: "Uttarakhand & Himachal",
-    days: 14,
-    distanceKm: 2380,
-    difficulty: "Challenging",
-    priceFrom: "₹1,24,000",
-    season: "May – Oct",
-    image: "/img/exp-himalaya.svg",
+    id: "xpulse",
+    pic: pics.rockWallConvoy,
+    name: "Hero XPulse 200 4V",
+    tag: "Dual sport",
+    cat: "adventure",
+    cc: "199 cc",
+    weight: "157 kg",
+    bestFor: "Off-road trails",
+    rate: 1200,
+    spec: "199 cc · oil-cooled · 19 bhp",
+    avail: "2 available",
     blurb:
-      "Two weeks tracing the range west to east — Rishikesh to Manali the long way, through valleys most convoys skip.",
-    highlights: ["Six river valleys", "Sangla & Chitkul", "Bike swap mid-route", "Support truck throughout"],
-    featured: true,
+      "The lightest way into the mountains. Picks up easily, goes places the 450 can't fit.",
   },
   {
-    slug: "rann-desert-run",
-    name: "Rann Desert Run",
-    region: "Gujarat",
-    days: 6,
-    distanceKm: 940,
-    difficulty: "Moderate",
-    priceFrom: "₹54,000",
-    season: "Nov – Feb",
-    image: "/img/exp-rann.svg",
+    id: "h411",
+    pic: pics.cliffRoadRiders,
+    name: "Royal Enfield Himalayan 411",
+    tag: "Adventure",
+    cat: "adventure",
+    cc: "411 cc",
+    weight: "199 kg",
+    bestFor: "Long hauls",
+    rate: 1500,
+    spec: "411 cc · air-cooled · 24 bhp",
+    avail: "4 available",
     blurb:
-      "Salt flats to the edge of the Arabian Sea. Flat, fast and warm — the right first expedition if the Himalaya feels like a lot.",
-    highlights: ["White Rann full moon", "Bhuj craft villages", "Beginner friendly", "Salt-flat photo run"],
+      "The bike that made these roads accessible. Still the easiest to fix anywhere in Spiti.",
   },
   {
-    slug: "northeast-seven",
-    name: "Northeast Seven",
-    region: "Assam to Arunachal",
-    days: 12,
-    distanceKm: 2060,
-    difficulty: "Challenging",
-    priceFrom: "₹1,08,000",
-    season: "Oct – Apr",
-    image: "/img/exp-northeast.svg",
+    id: "hunter",
+    pic: pics.gravelConvoy,
+    name: "Royal Enfield Hunter 350",
+    tag: "Roadster",
+    cat: "road",
+    cc: "349 cc",
+    weight: "181 kg",
+    bestFor: "Valley loops",
+    rate: 1200,
+    spec: "349 cc · air-cooled · 20 bhp",
+    avail: "3 available",
     blurb:
-      "Rainforest switchbacks, Sela Pass and the Tawang valley, with permits and paperwork handled before you land.",
-    highlights: ["Sela Pass crossing", "Tawang monastery", "All permits included", "Brahmaputra ferry"],
+      "Nimble in Manali traffic and happy on the Kullu–Naggar loop. Not built for Spiti gravel.",
   },
   {
-    slug: "konkan-coast-cruise",
-    name: "Konkan Coast Cruise",
-    region: "Maharashtra & Goa",
-    days: 5,
-    distanceKm: 760,
-    difficulty: "Moderate",
-    priceFrom: "₹42,000",
-    season: "Nov – Mar",
-    image: "/img/exp-konkan.svg",
+    id: "int650",
+    pic: pics.sunriseVillage,
+    name: "Royal Enfield Interceptor 650",
+    tag: "Twin",
+    cat: "road",
+    cc: "648 cc",
+    weight: "202 kg",
+    bestFor: "Highway miles",
+    rate: 2200,
+    spec: "648 cc · parallel twin · 47 bhp",
+    avail: "1 available",
     blurb:
-      "Long weekend on the coast road — creek crossings by ferry, sea forts, and a beach shack at the end of every day.",
-    highlights: ["Four sea forts", "Two ferry crossings", "Weekend friendly", "Seafood every night"],
+      "For riders coming up from Delhi or Chandigarh on their own steam. Effortless on tarmac.",
   },
 ];
 
-export const about = {
-  eyebrow: "Who we are",
-  title: "Run by road captains, not a call centre",
-  body: [
-    "Ride-On started in 2013 with three friends, two Royal Enfields and a borrowed Bolero as a support vehicle. We still ride every route ourselves before we sell a seat on it.",
-    "Every convoy goes out with a lead captain, a sweep rider and a mechanic in the backup vehicle carrying spares, oxygen and a stretcher. Groups are capped so nobody is riding alone at the back of a line of thirty bikes.",
-  ],
-  image: "/img/about.svg",
-  imageAlt: "Ridge line at dusk on the Manali–Leh highway",
-  credentials: [
-    { value: "0", label: "Serious injuries in 12 seasons" },
-    { value: "97%", label: "Riders who finish the route" },
-    { value: "41", label: "Repeat riders in 2025" },
-  ],
-};
+export const fleetFilters = [
+  { id: "all", label: "All bikes" },
+  { id: "adventure", label: "Adventure" },
+  { id: "road", label: "Road & city" },
+] as const;
 
-export const features = [
+export const rentalTerms = [
   {
-    title: "Mechanic in every convoy",
-    body:
-      "A trained Royal Enfield and KTM mechanic rides the backup vehicle with a full spares crate. Punctures and clutch cables are handled roadside, not at the end of the day.",
+    title: "Security deposit",
+    body: "₹5,000 refundable, returned at drop-off after the bike is checked.",
   },
   {
-    title: "Altitude taken seriously",
-    body:
-      "Acclimatisation days are built into the itinerary, not optional. Oxygen cylinders, a pulse oximeter and evacuation plans travel with the group.",
+    title: "Documents",
+    body: "Original driving licence plus one government photo ID at pick-up.",
   },
   {
-    title: "Small groups, always",
-    body:
-      "Twelve riders on Himalayan routes, eight in winter. One guide per five riders so the pace suits the group instead of the schedule.",
+    title: "Fuel & tolls",
+    body: "Bikes go out with a full tank and come back the same way. Tolls are yours.",
   },
   {
-    title: "Permits handled",
-    body:
-      "Inner line permits, protected area permits and Arunachal paperwork are filed before you arrive. You send documents once, we do the queuing.",
-  },
-  {
-    title: "Bikes you can trust",
-    body:
-      "Himalayan 450s and KTM 390 Adventures serviced before every departure, with fresh tyres, luggage racks and a spare bike on longer routes.",
-  },
-  {
-    title: "Honest itineraries",
-    body:
-      "Daily distances, road surface and riding hours published upfront. If weather closes a pass we say so and reroute — no silent substitutions.",
+    title: "Breakdown support",
+    body: "One call gets you a mechanic. Spares are carried at all our expedition stops.",
   },
 ];
 
-/** Gallery artwork alternates 4:5 portrait and 10:7 landscape. */
+/* -------------------------------------------------------------------------
+   Expeditions
+------------------------------------------------------------------------- */
+export type Tour = {
+  id: string;
+  name: string;
+  meta: string;
+  price: number;
+  src?: string;
+};
+
+export const tours: Tour[] = [
+  { id: "spiti", name: "Spiti Valley full circuit", meta: "8 days · 880 km · Bhuntar start", price: 39000 },
+  { id: "ladakh", name: "Ladakh via Umling La", meta: "10 days · 1,340 km · Manali start", price: 52000, src: pics.coldDesertDawn },
+  { id: "sissu", name: "Manali · Sissu weekender", meta: "3 days · 210 km · Atal Tunnel", price: 12500, src: pics.kinnerKailash },
+];
+
+export const spitiFacts = [
+  { label: "Duration", value: "8 days / 7 nights" },
+  { label: "Distance", value: "880 km" },
+  { label: "Max altitude", value: "15,050 ft (Komic)" },
+  { label: "Start & end", value: "Bhuntar, Kullu" },
+];
+
+export const itinerary = [
+  {
+    num: "01",
+    title: "Bhuntar → Rampur",
+    meta: "Via Jibhi & Jalori Pass · approx 145 km · 6–7 hrs",
+    body: "The journey begins at Bhuntar and runs towards Jibhi, a village set in dense pine forest. From there we climb Jalori Pass (3,120 m) for panoramic views of the surrounding ranges, then descend and follow the Sutlej river to the old town of Rampur Bushahr for the night.",
+  },
+  {
+    num: "02",
+    title: "Rampur → Chitkul",
+    meta: "Via Sangla · approx 130 km · 6–7 hrs",
+    body: "After breakfast we ride into the Baspa valley, stopping at Sangla for lunch before continuing to Chitkul — the last inhabited village before the Indo-Tibet border. Snow-capped peaks on every side and the Baspa running past the guesthouse.",
+  },
+  {
+    num: "03",
+    title: "Chitkul → Nako",
+    meta: "Via Kalpa · approx 160 km · 7 hrs",
+    body: "Through Kinnaur with a stop at Kalpa for views of the Kinner Kailash range from the view point, then Suicide Point. The landscape turns to cold desert as we reach Nako, known for its lake and ancient monastery.",
+  },
+  {
+    num: "04",
+    title: "Nako → Kaza",
+    meta: "Via Gue & Tabo · approx 120 km · 6 hrs",
+    body: "First to Gue monastery, home to the naturally preserved 500-year-old mummy of a Buddhist monk, then to Tabo — one of the oldest monasteries in the Himalayas. We ride on through Spiti valley to Kaza for the night.",
+  },
+  {
+    num: "05",
+    title: "Kaza local sightseeing",
+    meta: "Hikkim · Komic · Langza · approx 55 km · 5 hrs",
+    body: "The world's highest post office at Hikkim, Komic — one of the highest motorable villages — and Langza with its giant Buddha and fossil beds. Short distances, thin air, back to Kaza for the night.",
+  },
+  {
+    num: "06",
+    title: "Kaza → Losar",
+    meta: "Via Key Monastery & Chicham Bridge · approx 60 km · 5 hrs",
+    body: "Key Monastery first, the largest in Spiti, then Chicham Bridge — one of Asia's highest suspension bridges — over the gorge. We cross the open cold desert to the quiet village of Losar.",
+  },
+  {
+    num: "07",
+    title: "Losar → Sissu",
+    meta: "Via Kunzum Pass & Chandratal · approx 130 km · 8 hrs",
+    body: "An early start over Kunzum Pass, then out to Chandratal — the moon lake — ringed by Himalayan peaks. The longest day of the trip. We continue through Lahaul valley to Sissu for the night.",
+  },
+  {
+    num: "08",
+    title: "Sissu → Bhuntar",
+    meta: "Via Atal Tunnel · approx 100 km · 4 hrs",
+    body: "A relaxed final ride through Lahaul valley and the Atal Tunnel, one of the world's longest high-altitude road tunnels, back down into the green of Kullu valley. The expedition ends at Bhuntar.",
+  },
+];
+
+export const ridePricing = [
+  {
+    bike: "Scram 411",
+    note: "Lightweight and beginner-friendly, ideal for comfortable touring.",
+    solo: 39000,
+    couple: 42000,
+  },
+  {
+    bike: "Scram 440",
+    note: "More refined performance with added highway comfort.",
+    solo: 44000,
+    couple: 44000,
+  },
+  {
+    bike: "Himalayan 450",
+    note: "Built for the Himalayas — superior suspension and adventure capability.",
+    solo: 47000,
+    couple: 48000,
+  },
+];
+
+export const inclusions = [
+  "Accommodation on double or triple sharing at every stop",
+  "Breakfast and dinner at all destinations (MAP plan)",
+  "Royal Enfield Himalayan 450 / Scram 440 / Scram 411 for the whole tour",
+  "Petrol for the entire expedition",
+  "Helmet, knee guards and elbow guards for riders",
+  "Backup vehicle carrying luggage, with mechanic support",
+  "Experienced tour marshal and professional mechanic with tools and spares",
+  "First-aid kit with altitude medication and an oxygen cylinder",
+  "Inner-line permits",
+  "Professional cameraman on the ride",
+];
+
+export const exclusions = [
+  "Lunches and any meal not listed in the itinerary",
+  "Entry fees, monument charges, camera or activity fees",
+  "Personal expenses — tips, laundry, calls, room service, shopping",
+  "Damage to the motorcycle or replacement of spares (payable directly)",
+  "Room heater charges, where applicable, paid at the property",
+  "Costs from medical emergencies, evacuation or natural calamities",
+  "Extra nights or meals caused by weather, snowfall or road closures",
+];
+
+export const packing = [
+  "1 down jacket, comfortable to −15°C",
+  "2–3 fleece jackets, woollen if possible",
+  "2 pairs thermal innerwear",
+  "3–4 t-shirts and 2–3 pairs of pants",
+  "Waterproof shoes and woollen waterproof gloves",
+  "Woollen cap, neck warmer, sun cap",
+  "High-SPF sunscreen and UV sunglasses",
+  "Power bank and sufficient cash",
+  "Government ID and permit documents",
+  "Personal and altitude-sickness medication",
+];
+
+export const departures = [
+  { dates: "11 – 18 July 2026", seats: "8 of 12 seats left", tag: "Filling", tagColor: "text-acid" },
+  { dates: "8 – 15 August 2026", seats: "12 seats open", tag: "Open", tagColor: "text-mute-2" },
+  { dates: "5 – 12 September 2026", seats: "3 seats left", tag: "Almost full", tagColor: "text-danger" },
+];
+
+/* -------------------------------------------------------------------------
+   Booking
+------------------------------------------------------------------------- */
+export const addons = [
+  { id: "gear", name: "Riding gear set", note: "Jacket, knee guards, gloves", perDay: 400 },
+  { id: "bags", name: "Saddlebags + tank bag", note: "40 L, waterproof", perDay: 200 },
+  { id: "fuel", name: "Spare fuel canister", note: "5 L — essential past Kaza", perDay: 120 },
+];
+
+export const experienceLevels = ["First long ride", "Some hill riding", "Experienced tourer"];
+
+/* -------------------------------------------------------------------------
+   Home
+------------------------------------------------------------------------- */
+export const heroSlides = [
+  { id: "hero-1", src: pics.cliffRoadRiders, label: "Kinnaur cliff road" },
+  { id: "hero-2", src: pics.kunzumPassRider, label: "Kunzum Pass" },
+  { id: "hero-3", src: pics.gravelConvoy, label: "Riding out to Chandratal" },
+  { id: "hero-4", src: pics.groupAtKunzum, label: "The group at Kunzum La" },
+  { id: "hero-5", src: pics.coldDesertDawn, label: "Dawn over the cold desert" },
+];
+
+export const stats = [
+  { value: "12", label: "Bikes in the fleet" },
+  { value: "8 yrs", label: "Riding these passes" },
+  { value: "1,400+", label: "Riders sent out" },
+  { value: "4.9", label: "Average rating" },
+];
+
+export const whyItems = [
+  {
+    num: "01",
+    title: "Our own workshop",
+    body: "Every bike is serviced in-house in Bhuntar. Nothing goes out on worn tyres or old brake pads.",
+  },
+  {
+    num: "02",
+    title: "Mechanics who ride",
+    body: "The person who built your bike up rides with the group. Breakdowns get fixed on the road, not waited out.",
+  },
+  {
+    num: "03",
+    title: "Real acclimatisation",
+    body: "Our itineraries gain altitude slowly on purpose. Oxygen and a medical kit travel with every expedition.",
+  },
+  {
+    num: "04",
+    title: "Locals, not agents",
+    body: "We're from Kullu valley. Homestays, permits and the weather calls come from people who live here.",
+  },
+];
+
+export const reviews = [
+  {
+    initial: "A",
+    name: "Aditya Menon",
+    trip: "Spiti full circuit, Aug 2025",
+    quote:
+      "Third trip with them. The bikes are genuinely maintained — I've rented in Manali before and it isn't close. Kunzum in the rain and not one issue.",
+  },
+  {
+    initial: "S",
+    name: "Shruti Kale",
+    trip: "Self-drive, 6 days, 2025",
+    quote:
+      "Picked up a Scram for six days. Handover took fifteen minutes, they mapped fuel stops for me and answered on WhatsApp the whole trip.",
+  },
+  {
+    initial: "R",
+    name: "Rahul Iyer",
+    trip: "Ladakh via Umling La, 2024",
+    quote:
+      "The captain turned us back a day early because of a landslide warning. Cost them a night's stay. That's the call you want them making.",
+  },
+];
+
+export const homeStrip = [
+  { src: pics.groupAtKunzum, label: "The group at Kunzum La", tall: true },
+  { src: pics.prayerFlagsPeaks, label: "Prayer flags, Kunzum" },
+  { src: pics.fleetLinedUp, label: "Fleet lined up, Komic" },
+  { src: pics.langzaBuddha, label: "Langza Buddha at dusk" },
+  { src: pics.gravelConvoy, label: "Riding out to Chandratal" },
+];
+
+/* -------------------------------------------------------------------------
+   Gallery — col/row spans come from the design's 4-column mosaic
+------------------------------------------------------------------------- */
 export const gallery = [
-  { src: "/img/gallery-1.svg", alt: "Snow wall on the approach to Baralacha La", tall: true },
-  { src: "/img/gallery-2.svg", alt: "Convoy crossing the salt flats at sunset" },
-  { src: "/img/gallery-3.svg", alt: "Night camp under the stars at Sarchu" },
-  { src: "/img/gallery-4.svg", alt: "Rainforest switchbacks in Arunachal Pradesh", tall: true },
-  { src: "/img/gallery-5.svg", alt: "Coast road above the Arabian Sea" },
-  { src: "/img/gallery-6.svg", alt: "Last light over the Zanskar range" },
+  { id: "gal-1", label: "The group at Kunzum La", src: pics.groupAtKunzum, col: 2, row: 2 },
+  { id: "gal-2", label: "Kunzum Pass stupas", src: pics.kunzumStupas, col: 1, row: 1 },
+  { id: "gal-3", label: "Prayer flags, Kunzum", src: pics.prayerFlagsPeaks, col: 1, row: 1 },
+  { id: "gal-4", label: "Kinnaur cliff road", src: pics.cliffRoadRiders, col: 2, row: 1 },
+  { id: "gal-5", label: "Langza Buddha at dusk", src: pics.langzaBuddha, col: 1, row: 2 },
+  { id: "gal-6", label: "Fleet lined up, Komic", src: pics.fleetLinedUp, col: 1, row: 1 },
+  { id: "gal-7", label: "Riding out to Chandratal", src: pics.gravelConvoy, col: 2, row: 1 },
+  { id: "gal-8", label: "Through the rock cuttings", src: pics.rockWallConvoy, col: 1, row: 1 },
+  { id: "gal-9", label: "Dawn over the cold desert", src: pics.coldDesertDawn, col: 1, row: 1 },
+  { id: "gal-10", label: "Kinner Kailash from Kalpa", src: pics.kinnerKailash, col: 2, row: 1 },
+  { id: "gal-11", label: "Sunrise, Langza", src: pics.sunriseVillage, col: 1, row: 1 },
+  { id: "gal-12", label: "Kunzum Pass", src: pics.kunzumPassRider, col: 1, row: 1 },
 ];
 
-export const testimonials = [
+/* -------------------------------------------------------------------------
+   About & contact
+------------------------------------------------------------------------- */
+export const team = [
   {
-    quote:
-      "I had never ridden above 10,000 feet. The acclimatisation days made the difference — by Tanglang La I was actually enjoying it instead of surviving it.",
-    name: "Meera Raghunathan",
-    detail: "Ladakh High Passes, 2025",
+    name: "Aman Thakur",
+    role: "Founder & lead captain",
+    src: pics.kunzumPassRider,
+    bio: "Grew up in Bhuntar, has crossed Kunzum over two hundred times. Runs the expedition side.",
   },
   {
-    quote:
-      "My clutch cable went at 4,600 metres. Mechanic had it replaced in eleven minutes and we were moving before the group got cold. That is what you are paying for.",
-    name: "Daniel Okonkwo",
-    detail: "Great Himalaya Traverse, 2024",
+    name: "Vikram Negi",
+    role: "Head mechanic",
+    src: pics.fleetLinedUp,
+    bio: "Fifteen years on Royal Enfields. Rebuilds every fleet bike at the end of each season.",
   },
   {
-    quote:
-      "Third trip with this crew. They will tell you honestly when a route is beyond you, which is the only reason I trust them when they say I am ready.",
-    name: "Arjun Bhatia",
-    detail: "Spiti Winter Loop, 2025",
-  },
-  {
-    quote:
-      "Solo woman rider, and at no point did I feel like an afterthought. Rooming was sorted, the sweep rider stayed with me on the hard days.",
-    name: "Ana Ferreira",
-    detail: "Northeast Seven, 2024",
-  },
-];
-
-export const faqs = [
-  {
-    q: "How much riding experience do I need?",
-    a: "For Moderate routes: a licence and a season of comfortable highway riding. For Challenging and Expert routes we ask for at least 5,000 km on a 350cc or larger bike, including some unpaved riding. We will talk it through on a call before confirming your seat — and we will say no if a route is not right for you yet.",
-  },
-  {
-    q: "Can I bring my own motorcycle?",
-    a: "Yes, on every route. You get a ₹14,000 reduction on the rental portion, and our mechanic will still carry spares for common models. Send us your make, model and service history a month out so the right parts are in the crate.",
-  },
-  {
-    q: "What is actually included in the price?",
-    a: "Motorcycle and fuel, twin-share accommodation, breakfast and dinner, support vehicle, mechanic, guides, permits, oxygen and first aid. Not included: flights to the start point, lunches, personal riding gear, and anything you break through your own doing.",
-  },
-  {
-    q: "What happens if a pass is closed?",
-    a: "We reroute. Our itineraries carry one buffer day for exactly this, and we publish the alternate route before departure so nothing is a surprise. If a route is cut short by more than two days for reasons outside your control, the unused portion is refunded.",
-  },
-  {
-    q: "Is there a support vehicle for luggage?",
-    a: "Always. One backup vehicle per convoy carries luggage, spares, fuel reserve and medical kit, and sweeps behind the last rider. You ride with a tank bag and nothing else if you like.",
-  },
-  {
-    q: "How do I book, and what is the cancellation policy?",
-    a: "A 25% deposit holds your seat, balance due 30 days before departure. Full refund of the deposit up to 60 days out, 50% up to 30 days, and we will happily move you to another departure in the same season at no cost if something comes up.",
+    name: "Tenzin Dolma",
+    role: "Operations, Kaza",
+    src: pics.sunriseVillage,
+    bio: "Our person in Spiti. Handles homestays, permits and the weather calls that change plans.",
   },
 ];
 
-export const contact = {
-  eyebrow: "Get in touch",
-  title: "Tell us where you want to ride",
-  body:
-    "Send this and one of the road captains — not a sales desk — will reply within two working days, usually with a couple of questions about your riding history.",
-  interests: [
-    "Ladakh High Passes",
-    "Spiti Winter Loop",
-    "Great Himalaya Traverse",
-    "Rann Desert Run",
-    "Northeast Seven",
-    "Konkan Coast Cruise",
-    "A custom / private group ride",
-    "Not sure yet",
-  ],
-  experienceLevels: [
-    "First long ride",
-    "A few thousand km, mostly tarmac",
-    "Comfortable off tarmac",
-    "Very experienced",
-  ],
-};
+export const contactDetails = [
+  { label: "Phone", value: site.phone },
+  { label: "Email", value: site.email },
+  { label: "Workshop", value: site.address },
+  { label: "Open", value: site.hours },
+];
+
+export const contactInterests = [
+  "Renting a bike",
+  "Spiti Valley full circuit",
+  "Ladakh via Umling La",
+  "Custom group trip",
+];
+
+export const footerCols = [
+  { title: "Ride", items: [
+    { label: "Rental fleet", href: "/fleet" },
+    { label: "Spiti full circuit", href: "/expeditions" },
+    { label: "Ladakh via Umling La", href: "/expeditions" },
+    { label: "Weekend rides", href: "/expeditions" },
+  ] },
+  { title: "Company", items: [
+    { label: "About us", href: "/about" },
+    { label: "Gallery", href: "/gallery" },
+    { label: "Contact", href: "/contact" },
+    { label: "Careers", href: "/contact" },
+  ] },
+  { title: "Info", items: [
+    { label: "Rental terms", href: "/fleet" },
+    { label: "Cancellation policy", href: "/contact" },
+    { label: "Gear checklist", href: "/expeditions" },
+    { label: "FAQ", href: "/contact" },
+  ] },
+];

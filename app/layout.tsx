@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Oswald } from "next/font/google";
+import { Barlow_Condensed, Geist } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
-const oswald = Oswald({
-  variable: "--font-oswald",
+/* The design sets Barlow Condensed at 600/700/800, italic for headings. */
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -26,11 +28,11 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "motorcycle tours India",
+    "Royal Enfield rental Manali",
+    "bike rental Bhuntar",
+    "Spiti Valley motorcycle tour",
     "Ladakh motorcycle expedition",
-    "Spiti winter ride",
-    "Himalayan motorcycle tour",
-    "Royal Enfield tours",
+    "Himalayan motorcycle rental",
   ],
   openGraph: {
     type: "website",
@@ -47,10 +49,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0e16",
-  // Users must stay able to zoom — never lock this down.
+  themeColor: "#0a0a0b",
   width: "device-width",
   initialScale: 1,
+  // Pinch-zoom stays available; never lock it down.
   viewportFit: "cover",
 };
 
@@ -58,12 +60,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${oswald.variable} h-full antialiased`}
+      className={`${geist.variable} ${barlowCondensed.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only rounded-full bg-ember px-5 py-3 font-display text-sm text-ink uppercase focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+          className="sr-only rounded-lg bg-acid px-5 py-3 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70"
         >
           Skip to content
         </a>
