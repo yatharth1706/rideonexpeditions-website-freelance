@@ -38,6 +38,8 @@ export default function GalleryPage() {
               fill
               sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 47vw"
               priority={index < 2}
+              /* The 2x2 tiles render large; the rest ride the default 75 */
+              quality={item.col === 2 && item.row === 2 ? 90 : 75}
               className="object-cover"
             />
           </li>

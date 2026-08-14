@@ -36,6 +36,7 @@ export default function AboutPage() {
             fill
             priority
             sizes="(min-width: 1024px) 50vw, 92vw"
+            quality={90}
             className="object-cover"
           />
         </div>

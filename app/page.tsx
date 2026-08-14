@@ -98,6 +98,7 @@ export default function HomePage() {
               alt="Spiti — Kunzum Pass"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
+              quality={90}
               className="object-cover"
             />
             <div className="absolute bottom-5 left-5 flex gap-2">

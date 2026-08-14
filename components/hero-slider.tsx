@@ -54,6 +54,8 @@ export function HeroSlider() {
             fill
             priority={i === 0}
             sizes="100vw"
+            /* Full-bleed and the first thing anyone sees — worth the bytes */
+            quality={90}
             /* Riders sit right of centre in most frames — bias the crop that
                way so the subject survives a narrow viewport. */
             className="object-cover object-[68%_center] sm:object-center"
